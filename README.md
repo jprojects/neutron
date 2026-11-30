@@ -503,6 +503,34 @@ En las webs de varios idiomas, otro selector **Idioma** abre la misma página en
 La sesión solo arranca con `?admin`: los visitantes no reciben la cookie `neutron_admin_sid`.
 5 intentos fallidos por IP bloquean 15 minutos. Imágenes JPG, PNG, GIF o WebP de hasta 5 MB (SVG no, por XSS).
 
+### Entrar con AFI (AFI Login)
+
+La ventana de acceso del editor y la del panel pueden ofrecer **Entra amb AFI** (el login único de AFI,
+`login.aficat.com`) además de la contraseña, que queda de respaldo. Se activa desde Cosmo (ficha de la instalación →
+*AFI Login* → *Activar*), que registra la web con la URL de vuelta `https://<web>/admin/afi-callback.php` y da el
+fragmento para `config.local.php`:
+
+```php
+'afi_login' => [
+    'issuer' => 'https://login.aficat.com',
+    'client_id' => 'neutron-…',
+    'client_secret' => '…',
+    'redirect_uri' => 'https://web.cat/admin/afi-callback.php',
+    // opcionales:
+    'post_logout_uri' => 'https://web.cat/?admin',   // registrada en AFI Login: adónde vuelve al salir también de allí
+    'require_2fa' => false,                          // solo si se ha entrado en AFI con verificación en dos pasos
+],
+```
+
+- Neutron no tiene usuarios: entra **cualquier cuenta a la que AFI Login dé acceso a esta web** (los accesos se dan en
+  Cosmo, por web, por aplicación o a todo). El rol de AFI no cambia nada. El log apunta el email de quien entra.
+- `admin/afi.php?to=…` empieza el login y vuelve a la misma página en modo edición (`to=panel`: al panel); solo rutas de
+  la propia web. `admin/afi-callback.php` es la vuelta; los errores (sin acceso, AFI no responde…) salen en la ventana
+  de acceso.
+- Al cerrar la sesión, la ventana de acceso ofrece *Surt també d'AFI Login* (si no, en ese navegador se vuelve a entrar
+  sin contraseña mientras dure la sesión de AFI, 12 h como mucho).
+- `lib/afi/AfiLoginClient.php` es una copia de `afi-login/client/AfiLoginClient.php`: no se edita aquí.
+
 **Guardar solo lo que cambia, sin pisar otra ventana**: el editor recuerda lo que había al abrir la página y al guardar
 manda solo los campos, imágenes y listas que se han cambiado, con la hora en que se abrió la página (`base`).
 `admin/save.php` apunta en `data/edits.json` cuándo se guardó cada campo (por idioma; `_` = `content.json`). Si un campo

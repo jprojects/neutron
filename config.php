@@ -23,6 +23,19 @@ function neutron_config_defaults(): array {
         //   php -r "echo password_hash('tu_password', PASSWORD_DEFAULT), PHP_EOL;"
         'admin_password_hash' => '',
 
+        // «Entrar con AFI»: el login único de AFI (AFI Login), además de la contraseña. Se activa en Cosmo (ficha de la
+        // instalación → AFI Login), que da issuer, client_id, client_secret y redirect_uri para config.local.php.
+        // Entra cualquier cuenta a la que AFI Login dé acceso a esta web (los accesos se gestionan en Cosmo).
+        'afi_login' => [
+            'issuer' => '',             // https://login.aficat.com
+            'client_id' => '',
+            'client_secret' => '',
+            'redirect_uri' => '',       // https://<web>/admin/afi-callback.php (igual que la registrada en AFI Login)
+            'post_logout_uri' => '',    // adónde vuelve después de «Salir también de AFI Login» (registrada allí; vacío = no vuelve)
+            'require_2fa' => false,     // solo si se ha entrado en AFI con verificación en dos pasos
+            'timeout' => 10,
+        ],
+
         // reCAPTCHA v2 invisible para los formularios con data-neutron-form.
         // Claves en https://www.google.com/recaptcha/admin (tipo "Invisible reCAPTCHA badge").
         'recaptcha' => [

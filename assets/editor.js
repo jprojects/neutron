@@ -35,26 +35,43 @@
   function prompt(m, v) { return window.prompt(tr(m), v); }
 
   if (!cfg.loggedIn) {
-    showLoginModal(cfg.csrf);
+    showLoginModal(cfg.csrf, cfg);
     return;
   }
 
   initEditor(cfg);
 
-  function showLoginModal(csrf) {
+  function showLoginModal(csrf, boot) {
     var overlay = document.createElement('div');
     overlay.className = 'neutron-overlay';
     overlay.innerHTML = uiHtml(
       '<form class="neutron-login-box">' +
         '<h2>Acceso administrador</h2>' +
-        '<input type="password" name="password" placeholder="Contraseña" autofocus required>' +
-        '<button type="submit">Entrar</button>' +
+        '<p class="neutron-info" hidden>Sigues con la sesión de AFI Login abierta en este navegador. <a>Salir también de AFI Login</a></p>' +
+        (boot.afi ? '<a class="neutron-afi" href="#">Entrar con AFI</a><span class="neutron-or">o con la contraseña</span>' : '') +
+        '<input type="password" name="password" placeholder="Contraseña"' + (boot.afi ? '' : ' autofocus') + ' required>' +
+        '<button type="submit"' + (boot.afi ? ' class="neutron-secondary"' : '') + '>Entrar</button>' +
         '<p class="neutron-error" hidden></p>' +
       '</form>');
     document.body.appendChild(overlay);
 
     var form = overlay.querySelector('form');
     var errorEl = overlay.querySelector('.neutron-error');
+    // «Entrar con AFI» (admin/afi.php): vuelve a esta misma página en modo edición
+    if (boot.afi) {
+      var root = new URL('./', document.baseURI);
+      var here = location.pathname.indexOf(root.pathname) === 0 ? location.pathname.slice(root.pathname.length) : '';
+      overlay.querySelector('.neutron-afi').href = root.href + 'admin/afi.php?to=' + encodeURIComponent(here);
+    }
+    if (boot.afiError) {
+      errorEl.textContent = tr(boot.afiError);
+      errorEl.hidden = false;
+    }
+    if (boot.afiLogout) {
+      var info = overlay.querySelector('.neutron-info');
+      info.querySelector('a').href = boot.afiLogout;
+      info.hidden = false;
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();

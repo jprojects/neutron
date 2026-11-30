@@ -121,6 +121,13 @@ body.neutron-editing { padding-top: 48px; }
   font: inherit;
 }
 .neutron-error { color: #dc2626; margin: 0; font-size: 13px; }
+/* «Entrar con AFI» (lib/afi_login.php) */
+.neutron-login-box .neutron-afi { background: #3b82f6; color: #fff; padding: 10px; border-radius: 4px; text-align: center; text-decoration: none; }
+.neutron-login-box .neutron-afi:hover { background: #2563eb; }
+.neutron-or { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 12px; }
+.neutron-or::before, .neutron-or::after { content: ""; flex: 1; border-top: 1px solid #e2e8f0; }
+.neutron-info { margin: 0; padding: 8px 10px; background: #eff6ff; border-radius: 4px; color: #1e3a8a; font-size: 13px; }
+.neutron-info a { color: inherit; font-weight: 600; }
 /* Ventanas del editor (Nueva entrada): como la de acceso, algo más ancha y con Cancelar */
 .neutron-dialog { width: min(420px, calc(100vw - 32px)); }
 .neutron-dialog label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }

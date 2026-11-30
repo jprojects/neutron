@@ -383,5 +383,14 @@
     "Navegadores": "Navegadors",
     "Últimas visitas": "Darreres visites",
     "Otro": "Altre",
-    "IP sin el último bloque; se borran a los 30 días. Países: ": "IP sense l'últim bloc; s'esborren als 30 dies. Països: "
+    "IP sin el último bloque; se borran a los 30 días. Países: ": "IP sense l'últim bloc; s'esborren als 30 dies. Països: ",
+    "Entrar con AFI": "Entra amb AFI",
+    "o con la contraseña": "o amb la contrasenya",
+    "Sigues con la sesión de AFI Login abierta en este navegador.": "Encara tens la sessió d'AFI Login oberta en aquest navegador.",
+    "Salir también de AFI Login": "Surt també d'AFI Login",
+    "Para entrar con AFI hace falta la verificación en dos pasos: actívala en tu cuenta de AFI Login.": "Per entrar amb AFI cal la verificació en dos passos: activa-la al teu compte d'AFI Login.",
+    "Tu cuenta de AFI no tiene acceso a esta web.": "El teu compte d'AFI no té accés a aquest web.",
+    "El acceso ha caducado o viene de otra pestaña. Vuelve a probar.": "L'accés ha caducat o ve d'una altra pestanya. Torna-ho a provar.",
+    "AFI Login no responde. Entra con la contraseña.": "AFI Login no respon. Entra amb la contrasenya.",
+    "No se ha podido entrar con AFI. Vuelve a probar o entra con la contraseña.": "No s'ha pogut entrar amb AFI. Torna-ho a provar o entra amb la contrasenya."
 }

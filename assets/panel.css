@@ -31,6 +31,12 @@ a { color: var(--np-primary); }
 .np-login-box { width: min(360px, 100%); background: var(--np-surface); padding: 32px; border-radius: var(--np-radius);
   box-shadow: 0 10px 30px rgba(0, 0, 0, .08); display: grid; gap: 14px; }
 .np-login-box h1 { font-size: 20px; }
+.np-login-box .np-afi { display: block; padding: 10px; border-radius: 8px; background: var(--np-primary); color: #fff; text-align: center; text-decoration: none; font-weight: 500; }
+.np-login-box .np-secondary { background: var(--np-line); color: inherit; }
+.np-or { display: flex; align-items: center; gap: 8px; color: var(--np-muted); font-size: 12px; }
+.np-or::before, .np-or::after { content: ""; flex: 1; border-top: 1px solid var(--np-line); }
+.np-info { margin: 0; padding: 8px 10px; background: #eff6ff; border-radius: 8px; color: #1e3a8a; font-size: 13px; }
+.np-info a { color: inherit; font-weight: 600; }
 
 /* Estructura */
 .np-app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }

@@ -2,6 +2,14 @@
 
 Formato: una sección por versión, la más reciente arriba. Cada versión se etiqueta en git como `vX.Y.Z`.
 
+## 1.34.0 — 2026-11-30
+
+- **Entrar con AFI**: la ventana de acceso del editor (`?admin`) y la del panel ofrecen *Entra amb AFI* (el login único
+  de AFI, AFI Login) además de la contraseña, cuando `config.local.php` tiene `afi_login` (el fragmento que da Cosmo al
+  activarlo en la instalación). Entra cualquier cuenta con acceso a la web en AFI Login y vuelve a la página de la que
+  venía. Al cerrar la sesión, enlace para salir también de AFI Login. Nuevos `admin/afi.php`, `admin/afi-callback.php`,
+  `lib/afi_login.php` y `lib/afi/AfiLoginClient.php` (copia del cliente de AFI Login).
+
 ## 1.33.1 — 2026-11-25
 
 - Corregido: en PHP 8.1, una página con listas dentro de listas (una carta con secciones y servicios) daba un error

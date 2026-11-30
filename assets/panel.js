@@ -91,10 +91,21 @@
         if (d.ok) location.reload();
         else { error.textContent = t(d.error || 'Error de acceso'); error.hidden = false; }
       }).catch(function () { error.textContent = t('Error de red'); error.hidden = false; });
-    } }, [h('h1', { text: 'Panel de la web' }), input, h('button', { type: 'submit', text: 'Entrar' }), error]);
+    } }, [
+      h('h1', { text: 'Panel de la web' }),
+      // Después de salir, si se había entrado con AFI Login: salir también de allí
+      cfg.afiLogout ? h('p', { class: 'np-info' }, ['Sigues con la sesión de AFI Login abierta en este navegador.', ' ',
+        h('a', { href: cfg.afiLogout, text: 'Salir también de AFI Login' })]) : null,
+      // «Entrar con AFI» (admin/afi.php), además de la contraseña
+      cfg.afi ? h('a', { class: 'np-afi', href: 'afi.php?to=panel', text: 'Entrar con AFI' }) : null,
+      cfg.afi ? h('span', { class: 'np-or', text: 'o con la contraseña' }) : null,
+      input,
+      h('button', { type: 'submit', class: cfg.afi ? 'np-secondary' : null, text: 'Entrar' }),
+      error]);
+    if (cfg.afiError) { error.textContent = t(cfg.afiError); error.hidden = false; }
     app.innerHTML = '';
     app.appendChild(form);
-    input.focus();
+    if (!cfg.afi) input.focus();
   }
 
   function logout() {

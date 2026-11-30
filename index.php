@@ -226,6 +226,11 @@ if (isset($_GET['admin'])) {
         'ui' => neutron_panel_lang(),
         'i18n' => neutron_panel_strings(),
     ];
+    if (!neutron_is_logged_in()) {
+        // «Entrar con AFI» en el diálogo de acceso (lib/afi_login.php)
+        require_once NEUTRON_ROOT . '/lib/afi_login.php';
+        $options['admin_bootstrap'] += neutron_afi_bootstrap();
+    }
     if (neutron_is_logged_in()) {
         // Selector de páginas (y de idiomas) de la barra del editor; rutas relativas a la instalación
         $prefix = neutron_lang_prefix();

@@ -10,6 +10,7 @@ require_once __DIR__ . '/../lib/ai.php';
 require_once __DIR__ . '/../lib/posts.php';
 require_once __DIR__ . '/../lib/menu.php';
 require_once __DIR__ . '/../lib/panel_lang.php';
+require_once __DIR__ . '/../lib/afi_login.php';
 
 neutron_block_if_maintenance();
 neutron_start_session();
@@ -35,7 +36,7 @@ $config = [
     // Sección Menú: solo si la plantilla marca su menú con data-menu (lib/menu.php)
     'menu' => neutron_is_logged_in() && neutron_menu_available(),
     'collections' => neutron_is_logged_in() ? array_map(fn($c) => ['name' => $c, 'label' => neutron_collection_schema($c)['label']], neutron_collections()) : [],
-];
+] + (neutron_is_logged_in() ? [] : neutron_afi_bootstrap());   // «Entrar con AFI» (lib/afi_login.php)
 $version = rawurlencode(trim((string)@file_get_contents(NEUTRON_ROOT . '/VERSION')));
 ?>
 <!doctype html>
